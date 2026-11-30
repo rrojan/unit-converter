@@ -8,7 +8,7 @@ import { formatNumber } from "@/lib/format";
 import { getAllRates, getRatesUpdatedOn } from "@/lib/rates";
 import { logPageView } from "@/lib/visitor";
 
-// Home page cards for money conversions show the live rate from process.env.
+// Home page cards for money conversions show the current rate from src/lib/rates.ts.
 const LIVE_EXAMPLES: Partial<Record<RateName, (rate: number) => string>> = {
   USD_TO_NPR: (r) => `1 USD = Rs ${formatNumber(r)}`,
   INR_TO_NPR: (r) => `1 INR = Rs ${formatNumber(r)}`,
@@ -22,8 +22,8 @@ export default async function HomePage() {
 
   const rates = getAllRates();
   const conversions: ConversionMeta[] = CONVERSIONS.map((c) => {
-    const live = c.category === "money" && c.rateEnv ? LIVE_EXAMPLES[c.rateEnv] : undefined;
-    const rate = rates.find((r) => r.name === c.rateEnv);
+    const live = c.category === "money" && c.rateName ? LIVE_EXAMPLES[c.rateName] : undefined;
+    const rate = rates.find((r) => r.name === c.rateName);
     return live && rate ? { ...c, example: live(rate.value) } : c;
   });
 
@@ -88,8 +88,8 @@ export default async function HomePage() {
 const SAMPLE_LOGS = [
   { level: "info", text: '👀 page_view | GET /convert/usd-to-npr from 27.34.68.112 (Kathmandu, NP) on Chrome 140, Android' },
   { level: "info", text: "🔁 convert_request | usd-to-npr: 100 USD → NPR" },
-  { level: "info", text: "✅ convert_success | 100 USD = 14,150 NPR (took 0.61 ms)" },
-  { level: "warn", text: "🔑 env_fallback | GOLD_PRICE_PER_TOLA_NPR is not set. Using fallback 245000." },
+  { level: "info", text: "✅ convert_success | 100 USD = 14,849 NPR (took 0.61 ms)" },
+  { level: "warn", text: '✋ invalid_input | ropani-to-sq-feet: rejected input "abc" (Enter a number, like 12 or 3.5.)' },
   { level: "error", text: "💥 convert_crash | … crashed while converting 2 … → …" },
 ] as const;
 
@@ -107,7 +107,7 @@ function BehindTheScenes() {
     },
     {
       title: "A Vercel Function does the maths",
-      body: "The route handler checks your input, reads any rate it needs from environment variables, and converts.",
+      body: "The route handler checks your input, looks up any rate it needs, and converts.",
     },
     {
       title: "Every step is logged",

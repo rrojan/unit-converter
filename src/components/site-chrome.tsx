@@ -40,8 +40,8 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-glacier/70">
-            Built for learning Vercel. Money rates are sample values read from environment variables, so check a bank or
-            the gold association before buying anything.
+            Built for learning Vercel. Money rates are a snapshot that is updated by hand, so check a bank or the gold
+            association before buying anything.
           </p>
         </div>
       </div>

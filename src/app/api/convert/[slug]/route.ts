@@ -76,7 +76,7 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/convert
         direction,
         durationMs,
         requestId,
-        ...(out.rate && { rate: `${out.rate.name}=${out.rate.value} (${out.rate.source})` }),
+        ...(out.rate && { rate: `${out.rate.name}=${out.rate.value}` }),
       },
     );
 

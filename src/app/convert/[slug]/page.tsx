@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, KeyRound, Lightbulb } from "lucide-react";
+import { ChevronLeft, Coins, Lightbulb } from "lucide-react";
 import { ConversionIcon, categoryStyle } from "@/components/conversion-icon";
 import { LandGrid, LandGridLegend, UnitLadder } from "@/components/visuals";
 import { CONVERSIONS, getCategory, getConversion } from "@/lib/conversions/catalog";
@@ -30,7 +30,7 @@ export default async function ConvertPage({ params }: PageProps<"/convert/[slug]
   await logPageView(`/convert/${slug}`);
 
   const category = getCategory(meta.category);
-  const rate = meta.rateEnv ? getRate(meta.rateEnv, { quiet: true }) : null;
+  const rate = meta.rateName ? getRate(meta.rateName) : null;
   const related = CONVERSIONS.filter((c) => c.category === meta.category && c.slug !== meta.slug);
 
   return (
@@ -81,24 +81,15 @@ export default async function ConvertPage({ params }: PageProps<"/convert/[slug]
           {rate && (
             <section className="rounded-2xl border-2 border-ink bg-ink p-5 text-white">
               <h2 className="flex items-center gap-2 font-display text-lg font-bold text-marigold">
-                <KeyRound className="size-5" aria-hidden />
-                This rate comes from an environment variable
+                <Coins className="size-5" aria-hidden />
+                This rate changes over time
               </h2>
               <p className="mt-3 overflow-x-auto rounded-lg bg-white/10 px-3 py-2 font-mono text-sm whitespace-nowrap">
                 {rate.name}=<span className="text-marigold">{rate.value}</span>
               </p>
               <p className="mt-3 text-sm leading-relaxed text-glacier/80">
-                {rate.source === "env" ? (
-                  <>
-                    {rate.label}: Rs {formatNumber(rate.value)}. To change it, edit <code>.env</code> locally, or update it in
-                    Vercel under Settings, Environment Variables, then redeploy.
-                  </>
-                ) : (
-                  <>
-                    <strong className="text-crimson">{rate.name} isn&apos;t set</strong>, so a built-in fallback is used.
-                    Add it in Vercel under Settings, Environment Variables, then redeploy.
-                  </>
-                )}
+                {rate.label}: Rs {formatNumber(rate.value)}. To update it, change the number in{" "}
+                <code>src/lib/rates.ts</code>, then redeploy.
               </p>
             </section>
           )}

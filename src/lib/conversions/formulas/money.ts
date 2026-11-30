@@ -2,8 +2,8 @@ import { formatNumber as fmt, inLakhCrore } from "@/lib/format";
 import { getRate } from "@/lib/rates";
 import { linear, type Formula } from "./helpers";
 
-// These rates change over time, so they are read from environment variables
-// on every request (see src/lib/rates.ts) instead of being written in the code.
+// These rates change over time, so they are kept together in src/lib/rates.ts
+// instead of being scattered through the formulas below.
 
 const G_PER_TOLA = 11.664;
 const SCOOTER_KM_PER_LITRE = 45;

@@ -7,7 +7,7 @@ export interface FormulaResult {
   formula: string;
   /** A relatable comparison, e.g. "About 6 badminton courts" */
   insight?: string;
-  /** Set when the conversion used a rate from an environment variable */
+  /** Set when the conversion used a rate from src/lib/rates.ts */
   rate?: RateInfo;
 }
 

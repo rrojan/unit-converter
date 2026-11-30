@@ -50,8 +50,8 @@ export interface ConversionMeta {
   quickValues: number[];
   /** Negative numbers only make sense for a few conversions (temperature). */
   allowNegative?: boolean;
-  /** Name of the environment variable this conversion depends on, if any. */
-  rateEnv?: RateName;
+  /** Name of the rate (see src/lib/rates.ts) this conversion depends on, if any. */
+  rateName?: RateName;
 }
 
 export type RateName =
@@ -65,8 +65,6 @@ export interface RateInfo {
   name: RateName;
   label: string;
   value: number;
-  /** "env" = read from process.env, "fallback" = the variable was missing or invalid */
-  source: "env" | "fallback";
 }
 
 /** JSON body returned by POST /api/convert/[slug] */

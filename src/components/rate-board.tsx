@@ -9,17 +9,14 @@ const ROWS: Record<RateInfo["name"], { label: string; nepali: string; per: strin
   PETROL_PRICE_PER_LITRE_NPR: { label: "Petrol", nepali: "पेट्रोल", per: "per litre" },
 };
 
-function formatDate(iso: string | null) {
-  if (!iso) return null;
+function formatDate(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kathmandu" });
 }
 
-/** Styled after the rate boards in Nepali banks and gold shops. Every number comes from process.env. */
-export function RateBoard({ rates, updatedOn }: { rates: RateInfo[]; updatedOn: string | null }) {
-  const usingFallback = rates.some((r) => r.source === "fallback");
-
+/** Styled after the rate boards in Nepali banks and gold shops. Every number comes from src/lib/rates.ts. */
+export function RateBoard({ rates, updatedOn }: { rates: RateInfo[]; updatedOn: string }) {
   return (
     <section
       aria-labelledby="rates-title"
@@ -51,10 +48,7 @@ export function RateBoard({ rates, updatedOn }: { rates: RateInfo[]; updatedOn: 
                 <span className="font-display text-2xl leading-none font-bold tabular-nums text-marigold">
                   {formatNumber(rate.value)}
                 </span>
-                <span className="block text-xs text-glacier/60">
-                  {row.per}
-                  {rate.source === "fallback" && <span className="ml-1 text-crimson">(fallback)</span>}
-                </span>
+                <span className="block text-xs text-glacier/60">{row.per}</span>
               </dd>
             </div>
           );
@@ -62,9 +56,7 @@ export function RateBoard({ rates, updatedOn }: { rates: RateInfo[]; updatedOn: 
       </dl>
 
       <p className="mt-3 border-t border-white/10 pt-3 text-xs leading-relaxed text-glacier/70">
-        {usingFallback
-          ? "Some variables aren't set, so built-in fallbacks are showing. Add them in Vercel under Settings, Environment Variables."
-          : `Read from environment variables${updatedOn ? `, last updated ${formatDate(updatedOn)}` : ""}.`}
+        Last updated {formatDate(updatedOn)}. Set in <code className="font-mono">src/lib/rates.ts</code>.
       </p>
     </section>
   );

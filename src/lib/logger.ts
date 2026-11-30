@@ -20,7 +20,6 @@ const EVENT_ICONS: Record<string, string> = {
   convert_success: "✅",
   invalid_input: "✋",
   unknown_conversion: "❓",
-  env_fallback: "🔑",
   convert_crash: "💥",
   unhandled_error: "🔥",
 };

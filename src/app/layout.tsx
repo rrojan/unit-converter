@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Naptaul",
   },
   description:
-    "Convert ropani, aana, bigha, dharni, pau, tola and more. A unit converter for the way Nepal measures, with rupee rates from environment variables.",
+    "Convert ropani, aana, bigha, dharni, pau, tola and more. A unit converter for the way Nepal measures, with today's rupee rates.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

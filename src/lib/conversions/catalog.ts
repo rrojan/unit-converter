@@ -31,7 +31,7 @@ export const CATEGORIES: Category[] = [
     id: "money",
     name: "Money",
     nepali: "पैसा",
-    blurb: "Rates that change over time. They're read from environment variables.",
+    blurb: "Rupee rates for the dollar, Indian rupee, gold, silver and petrol.",
     icon: "coins",
   },
   {
@@ -161,7 +161,7 @@ export const CONVERSIONS: ConversionMeta[] = [
     funFact: "Jewellers split a tola into 100 lal, so one lal of gold weighs about 0.117 grams.",
     ladder: { title: "Jeweller's weights", steps: ["1 tola", "100 lal"] },
     quickValues: [0.5, 1, 2, 5],
-    rateEnv: "GOLD_PRICE_PER_TOLA_NPR",
+    rateName: "GOLD_PRICE_PER_TOLA_NPR",
   },
 
   // ─── Temperature ────────────────────────────────────────────────────────
@@ -218,7 +218,7 @@ export const CONVERSIONS: ConversionMeta[] = [
     quickValues: [1, 2, 5, 10],
   },
 
-  // ─── Money (rates come from environment variables) ──────────────────────
+  // ─── Money (rates come from src/lib/rates.ts) ───────────────────────────
   {
     slug: "usd-to-npr",
     title: "US dollars to Nepali rupees",
@@ -230,7 +230,7 @@ export const CONVERSIONS: ConversionMeta[] = [
     example: "Rate from USD_TO_NPR",
     funFact: "Nepal Rastra Bank publishes buying and selling rates every day. Banks and money changers add their own margin on top.",
     quickValues: [1, 10, 100, 1000],
-    rateEnv: "USD_TO_NPR",
+    rateName: "USD_TO_NPR",
   },
   {
     slug: "inr-to-npr",
@@ -243,7 +243,7 @@ export const CONVERSIONS: ConversionMeta[] = [
     example: "Rate from INR_TO_NPR",
     funFact: "The Nepali rupee has been pegged to the Indian rupee at 1.60 since 1993.",
     quickValues: [100, 500, 1000, 5000],
-    rateEnv: "INR_TO_NPR",
+    rateName: "INR_TO_NPR",
   },
   {
     slug: "npr-to-gold-tola",
@@ -256,7 +256,7 @@ export const CONVERSIONS: ConversionMeta[] = [
     example: "Price from GOLD_PRICE_PER_TOLA_NPR",
     funFact: "Gold prices in Nepal are quoted per tola and change daily. The shop's making charge is added on top.",
     quickValues: [25000, 100000, 500000, 1000000],
-    rateEnv: "GOLD_PRICE_PER_TOLA_NPR",
+    rateName: "GOLD_PRICE_PER_TOLA_NPR",
   },
   {
     slug: "npr-to-silver-tola",
@@ -269,7 +269,7 @@ export const CONVERSIONS: ConversionMeta[] = [
     example: "Price from SILVER_PRICE_PER_TOLA_NPR",
     funFact: "Silver coins and anklets are popular Tihar and wedding gifts, and are priced per tola just like gold.",
     quickValues: [1000, 5000, 10000, 50000],
-    rateEnv: "SILVER_PRICE_PER_TOLA_NPR",
+    rateName: "SILVER_PRICE_PER_TOLA_NPR",
   },
   {
     slug: "npr-to-petrol-litre",
@@ -282,7 +282,7 @@ export const CONVERSIONS: ConversionMeta[] = [
     example: "Price from PETROL_PRICE_PER_LITRE_NPR",
     funFact: "Nepal Oil Corporation sets fuel prices, and they change a few times a year.",
     quickValues: [200, 500, 1000, 2000],
-    rateEnv: "PETROL_PRICE_PER_LITRE_NPR",
+    rateName: "PETROL_PRICE_PER_LITRE_NPR",
   },
 ];
 

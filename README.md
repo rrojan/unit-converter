@@ -16,8 +16,6 @@ kept in `src/lib/rates.ts`. To update them, change the numbers there.
 - **Node.js 22 or later** (the current LTS is a good choice). Check with `node -v`. Get it from <https://nodejs.org>.
 - **npm**, which comes with Node.js. Check with `npm -v`.
 - **Git**, to clone the project and push it to GitHub. Check with `git --version`.
-- **A code editor**, such as VS Code.
-- **A GitHub account and a Vercel account** (both free) if you want to deploy it and see the logs on Vercel.
 
 ## Run it locally
 

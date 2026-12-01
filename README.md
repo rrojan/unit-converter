@@ -3,13 +3,7 @@
 A unit converter for the way Nepal measures: ropani, aana, bigha, kattha, dharni, pau, tola, mana, kos, plus rupee
 rates for the dollar, Indian rupee, gold, silver and petrol.
 
-It's built to teach two Vercel ideas:
-
-1. **Serverless functions.** Every conversion runs on the server in `src/app/api/convert/[slug]/route.ts`.
-2. **Logs.** Page visits, conversions, warnings and crashes are all logged and show up in the Vercel Logs tab.
-
-There's nothing to configure: no `.env` file, no API keys. The money rates are a snapshot from 30 November 2026,
-kept in `src/lib/rates.ts`. To update them, change the numbers there.
+Conversion / Market rates are a snapshot from 30 November 2026, kept in `src/lib/rates.ts`. To update them, change the numbers there.
 
 ## Prerequisites
 
